@@ -1,0 +1,5 @@
+torch
+transformers
+tokenizers
+requests
+beautifulsoup4  # 웹 크롤링용

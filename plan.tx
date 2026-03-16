@@ -1,0 +1,25 @@
+LLM_FROM_SCRATCH 프로젝트 실행 계획 (TASK PLAN)
+프로젝트 목표: Python과 PyTorch를 사용하여 작은 규모의 Decoder-Only Transformer LLM을 영어 데이터로 처음부터 구현하고 학습시킨다.
+I. 파일 구조 및 역할 정의
+파일/폴더	역할	필요 라이브러리 (주요)
+data/raw_english_text.txt	수집/크롤링된 원본 텍스트 데이터 저장소.	N/A (데이터 파일)
+data/vocab.json	tokenizer.py에서 생성/저장된 어휘집(Vocabulary) 파일.	N/A (생성 후 저장)
+models/my_tiny_llm_epoch_100.pth	학습이 완료된 모델의 가중치(Weights) 파일.	N/A (학습 후 저장)
+src/__init__.py	src 폴더를 Python 패키지로 인식시키기 위한 빈 파일.	N/A
+src/data_collector.py	(신규 추가) 외부 웹사이트에서 텍스트를 크롤링하고 raw_english_text.txt에 저장하는 로직.	requests, beautifulsoup4
+src/tokenizer.py	텍스트를 정수 ID로 변환(토큰화)하고 어휘집을 생성/관리하는 로직.	tokenizers
+src/data_loader.py	토큰화된 데이터를 PyTorch 학습에 적합한 배치 형태로 공급하는 로직.	torch
+src/transformer_model.py	LLM의 핵심인 Transformer (Decoder-Only) 아키텍처 정의.	torch
+src/train_and_infer.py	학습 루프, 손실 함수, 옵티마이저 관리 및 텍스트 생성 로직 구현.	torch
+requirements.txt	프로젝트 실행에 필요한 모든 라이브러리 목록.	N/A (텍스트 파일)
+main.py	전체 프로세스(수집 → 토큰화 → 학습 → 추론)를 순서대로 실행하는 메인 스크립트.	모든 src 모듈
+II. 실행 계획 및 체크리스트
+#	단계 (Step)	관련 파일	상세 계획 및 핵심 원리	완료 (✔)
+환경 설정	라이브러리 설치	requirements.txt	1. requirements.txt 작성 후 pip install -r 실행.	[ ]
+0	데이터 수집	src/data_collector.py, data/raw_english_text.txt	[Plan B] 위키피디아 등의 페이지를 크롤링하여 raw_english_text.txt에 저장. (속도 제한 준수 필수)	[ ]
+1	토큰화 정의	src/tokenizer.py, data/vocab.json	BPE 기반 토크나이저 학습/로딩. 서브워드 개념 적용.	[ ]
+2	데이터 로딩	src/data_loader.py	**Dataset**과 DataLoader 구현. 패딩(Padding) 처리.	[ ]
+3	모델 정의	src/transformer_model.py	Q, K, V를 사용한 Masked Self-Attention을 포함한 Decoder Block 구현.	[ ]
+4	학습 파이프라인	src/train_and_infer.py	Next Token Prediction 목표로 학습 루프(Loss, Optimizer) 구현.	[ ]
+5	전체 실행	main.py	위 단계를 순서대로 호출하는 메인 로직 작성 및 GPU 사용 설정.	[ ]
+6	추론 (Test)	src/train_and_infer.py	학습된 모델로 간단한 프롬프트 입력 후 텍스트 생성 테스트.	[ ]
